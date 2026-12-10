@@ -42,6 +42,24 @@ python3 -m http.server 8000
 # open http://127.0.0.1:8000
 ```
 
+## DevPod
+
+The devcontainer includes the personal Neovim/agent environment, Node 24, and
+OpenSpec. Create fresh DevPod-managed checkouts on either provider:
+
+```sh
+devpod up https://github.com/kevindurb/holiday-blocks.git --provider docker --id holiday-blocks-local --ide none
+devpod ssh holiday-blocks-local
+
+devpod up https://github.com/kevindurb/holiday-blocks.git --provider kubernetes --id holiday-blocks-k8s --ide none
+devpod ssh holiday-blocks-k8s
+```
+
+Run `just ci`, Neovim, OpenCode, Claude Code, and Pi inside the workspace.
+Agent authentication and sessions persist under `/workspaces/.agent-state` per
+workspace. Use `devpod up <workspace> --recreate` after changing the
+devcontainer. See the dotfiles README for provider and dotfiles setup.
+
 ## Deploy
 
 Push to `main`. The deploy workflow runs `just ci`, bundles `index.html`,

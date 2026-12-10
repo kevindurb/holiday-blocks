@@ -1,0 +1,25 @@
+{
+  "name": "holiday-blocks",
+  "build": {
+    "dockerfile": "Containerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "24"
+    }
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "containerEnv": {
+    "AGENT_STATE_HOME": "/workspaces/.agent-state",
+    "CLAUDE_CONFIG_DIR": "/workspaces/.agent-state/claude",
+    "PI_CODING_AGENT_DIR": "/workspaces/.agent-state/pi",
+    "PI_CODING_AGENT_SESSION_DIR": "/workspaces/.agent-state/pi/sessions"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}"
+  },
+  "mounts": ["source=agent-state-${devcontainerId},target=/workspaces/.agent-state,type=volume"],
+  "runArgs": ["--security-opt", "label=disable"],
+  "postCreateCommand": ". \"${NVM_DIR}/nvm.sh\" && npm ci && npm install --global --prefix \"${HOME}/.local\" @fission-ai/openspec@2 && just install-hooks"
+}

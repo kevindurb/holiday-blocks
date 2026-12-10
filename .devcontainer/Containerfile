@@ -1,0 +1,2 @@
+ARG BASE_IMAGE=ghcr.io/kevindurb/dev-agents:latest
+FROM ${BASE_IMAGE}
