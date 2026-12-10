@@ -1,13 +1,6 @@
 {
   "name": "holiday-blocks",
-  "build": {
-    "dockerfile": "Containerfile"
-  },
-  "features": {
-    "ghcr.io/devcontainers/features/node:2": {
-      "version": "24"
-    }
-  },
+  "image": "ghcr.io/kevindurb/dev-agents:latest",
   "remoteUser": "vscode",
   "updateRemoteUserUID": true,
   "containerEnv": {
@@ -21,5 +14,5 @@
   },
   "mounts": ["source=agent-state-${devcontainerId},target=/workspaces/.agent-state,type=volume"],
   "runArgs": ["--security-opt", "label=disable"],
-  "postCreateCommand": ". \"${NVM_DIR}/nvm.sh\" && npm ci && npm install --global --prefix \"${HOME}/.local\" @fission-ai/openspec@2 && just install-hooks"
+  "postCreateCommand": "npm ci && npm install --global --prefix \"${HOME}/.local\" @fission-ai/openspec@2 && just install-hooks"
 }

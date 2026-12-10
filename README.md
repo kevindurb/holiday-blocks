@@ -44,8 +44,11 @@ python3 -m http.server 8000
 
 ## DevPod
 
-The devcontainer includes the personal Neovim/agent environment, Node 24, and
-OpenSpec. Create fresh DevPod-managed checkouts on either provider:
+The devcontainer runs the prebuilt `ghcr.io/kevindurb/dev-agents` image, so
+both providers only pull it and never build inside the workspace. It includes
+the personal Neovim/agent environment and Node 24; `postCreate` installs
+OpenSpec and the repository hooks. Create fresh DevPod-managed checkouts on
+either provider:
 
 ```sh
 devpod up https://github.com/kevindurb/holiday-blocks.git --provider docker --id holiday-blocks-local --ide none
